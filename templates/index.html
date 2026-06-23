@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Movie Recommendation System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background-color:#111;
+            color:white;
+        }
+
+        .header{
+            padding:20px;
+            text-align:center;
+            background:#000;
+        }
+
+        .header h1{
+            color:#e50914;
+            font-size:50px;
+        }
+
+        .search-box{
+            text-align:center;
+            margin:40px 0;
+        }
+
+        select{
+            width:50%;
+            padding:15px;
+            border:none;
+            border-radius:5px;
+            font-size:18px;
+            background:#222;
+            color:white;
+        }
+
+        button{
+            padding:15px 25px;
+            border:none;
+            border-radius:5px;
+            background:#e50914;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            margin-left:10px;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:red;
+            transform:scale(1.05);
+        }
+
+        .section-title{
+            margin-left:40px;
+            margin-bottom:20px;
+            font-size:30px;
+        }
+
+        .movies{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:25px;
+            padding:20px;
+        }
+
+        .card{
+            width:220px;
+            background:#1c1c1c;
+            border-radius:10px;
+            overflow:hidden;
+            transition:0.3s;
+            box-shadow:0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .card:hover{
+            transform:scale(1.05);
+        }
+
+        .card img{
+            width:100%;
+            height:330px;
+            object-fit:cover;
+        }
+
+        .card h3{
+            padding:15px;
+            text-align:center;
+            font-size:18px;
+        }
+
+        a{
+            text-decoration:none;
+            color:white;
+        }
+
+        .trending{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+            padding:20px;
+        }
+
+        .trending a img{
+            width:200px;
+            height:300px;
+            object-fit:cover;
+            border-radius:10px;
+            transition:0.3s;
+            box-shadow:0 5px 15px rgba(0,0,0,0.6);
+        }
+
+        .trending a img:hover{
+            transform:scale(1.05);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🎬 Movie Recommendation System</h1>
+    </div>
+
+    <div class="search-box">
+
+        <form method="POST">
+
+            <select name="movie">
+
+                {% for movie in movie_list %}
+
+                <option value="{{movie}}">
+                    {{movie}}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Recommend
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Trending Movies -->
+
+    <h2 class="section-title">Trending Movies</h2>
+
+    <div class="trending">
+
+        <a href="https://www.themoviedb.org/movie/27205-inception" target="_blank">
+            <img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg">
+        </a>
+
+        <a href="https://www.themoviedb.org/movie/157336-interstellar" target="_blank">
+            <img src="https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg">
+        </a>
+
+        <a href="https://www.themoviedb.org/movie/299536-avengers-infinity-war" target="_blank">
+            <img src="https://image.tmdb.org/t/p/w500/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg">
+        </a>
+
+        <a href="https://www.themoviedb.org/movie/155-the-dark-knight" target="_blank">
+            <img src="https://image.tmdb.org/t/p/w500/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg">
+        </a>
+
+        <a href="https://www.themoviedb.org/movie/634649-spider-man-no-way-home" target="_blank">
+            <img src="https://image.tmdb.org/t/p/w500/6KErczPBROQty7QoIsaa6wJYXZi.jpg">
+        </a>
+
+    </div>
+
+    <!-- Recommended Movies -->
+
+    {% if recommendations %}
+
+    <h2 class="section-title">Recommended Movies</h2>
+
+    <div class="movies">
+
+        {% for movie, poster, link in zip(recommendations, posters, links) %}
+
+        <a href="{{link}}" target="_blank">
+
+            <div class="card">
+
+                <img src="{{poster}}" alt="{{movie}}">
+
+                <h3>{{movie}}</h3>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+body {
+    background-color: #141414;
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 50px;
+}
+
+h1 {
+    color: #E50914;
+    font-size: 50px;
+    margin-bottom: 40px;
+}
+
+form {
+    margin-bottom: 40px;
+}
+
+select {
+    width: 60%;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 18px;
+    background-color: #222;
+    color: white;
+}
+
+button {
+    padding: 15px 25px;
+    background-color: #E50914;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+button:hover {
+    background-color: #b20710;
+}
+
+.recommendations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.movie-card {
+    background-color: #222;
+    width: 200px;
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.3s;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    background-color: #333;
+}
